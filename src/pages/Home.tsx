@@ -9,14 +9,18 @@ import { WorkGrid } from '../components/WorkGrid';
 import { StatusBadge } from '../components/StatusBadge';
 import { CvLink } from '../components/CvLink';
 import { ArrowRight } from '../components/Icons';
+import { HeroPhones } from '../components/HeroPhones';
 
 export default function Home() {
   const { t, c } = useI18n();
   const { profile, products, architectureProjects, education, pmExperience, pmSkills } = c;
   const flashLuz = products.find((p) => p.slug === 'flash-luz');
-  const heroScreens = ['screen-home', 'screen-dashboard']
-    .map((name) => flashLuz?.screens.find((sc) => sc.src.includes(`/${name}-`)))
-    .filter((sc): sc is NonNullable<typeof sc> => Boolean(sc));
+  const pick = (names: string[]) =>
+    names
+      .map((name) => flashLuz?.screens.find((sc) => sc.src.includes(`/${name}-`)))
+      .filter((sc): sc is NonNullable<typeof sc> => Boolean(sc));
+  const clientScreens = pick(['screen-home', 'screen-booking', 'screen-profile']);
+  const businessScreens = pick(['screen-dashboard', 'screen-business-profile']);
   useDocumentMeta('', t.meta.home, '/');
 
   const studies = education.find((e) => e.id === 'shenkar');
@@ -43,26 +47,8 @@ export default function Home() {
               <CvLink />
             </div>
           </div>
-          {flashLuz && heroScreens.length === 2 && (
-            <Link to="/technology#flash-luz" className="home-hero__products" aria-label={t.home.heroVisualLabel}>
-              <div className="hero-phones">
-                <div className="hero-phones__item hero-phones__item--back">
-                  <DeviceMockup product={flashLuz} screen={heroScreens[1]} showCaption={false} />
-                  <span className="hero-phones__label">{t.home.heroBusiness}</span>
-                </div>
-                <div className="hero-phones__item hero-phones__item--front">
-                  <DeviceMockup product={flashLuz} screen={heroScreens[0]} showCaption={false} priority />
-                  <span className="hero-phones__label">{t.home.heroClient}</span>
-                </div>
-              </div>
-              <span className="hero-phones__badge">
-                {flashLuz.logo && <Img image={flashLuz.logo} sizes="28px" className="hero-phones__logo" />}
-                <span lang="en">{flashLuz.name}</span>
-                <span className="hero-phones__live">
-                  <span className="status__dot" aria-hidden /> {t.home.heroLive}
-                </span>
-              </span>
-            </Link>
+          {flashLuz && clientScreens.length > 0 && businessScreens.length > 0 && (
+            <HeroPhones product={flashLuz} client={clientScreens} business={businessScreens} />
           )}
         </div>
       </section>
