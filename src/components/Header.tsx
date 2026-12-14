@@ -65,7 +65,7 @@ export function Header() {
       <div className="site-header__inner" dir="ltr">
         <Link to="/" className="brand" lang="en" aria-label={t.nav.brandHome('Nicole Gofman')}>
           <span className="brand__name">Nicole Gofman</span>
-          <span className="brand__role">Architecture &amp; Technology</span>
+          <span className="brand__role">Product Manager</span>
         </Link>
 
         <nav className="site-nav" aria-label={t.nav.primary} dir={lang === 'he' ? 'rtl' : 'ltr'}>

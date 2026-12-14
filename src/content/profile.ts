@@ -183,3 +183,101 @@ export const disciplines = {
     keywords: ['Digital products', 'Application design', 'User experience', 'Product strategy', 'Ideas into functional systems'],
   },
 };
+
+/**
+ * Product and project management roles for the Home page, worded as in the
+ * Product Manager CV (Nicole-Gofman-CV-PM). Grouped by field.
+ */
+export interface PmRole {
+  id: string;
+  organisation: string;
+  role: string;
+  period: string;
+  context: string;
+  status?: 'Launched' | 'In development';
+  bullets: string[];
+}
+
+export const pmExperience: { id: 'products' | 'architecture' | 'realEstate'; roles: PmRole[] }[] = [
+  {
+    id: 'products',
+    roles: [
+      {
+        id: 'flash-luz',
+        organisation: 'Flash Luz',
+        role: 'Founder & Product Manager',
+        period: '2026 – Present',
+        context: 'Booking and scheduling platform for beauty businesses and their clients',
+        status: 'Launched',
+        bullets: [
+          'Managed the product lifecycle from early requirements through development, testing and App Store release',
+          'Defined requirements and flows for two user types: business owners and their clients',
+          'Run change iterations with a developer: write change requirements, test each build and track fixes to completion',
+          'Developing a WhatsApp bot that automates booking and reminders and routes client requests to relevant businesses',
+        ],
+      },
+      {
+        id: 'flash-design',
+        organisation: 'Flash Design',
+        role: 'Product Manager & AI Developer',
+        period: '2026 – Present',
+        context: 'AI-assisted work tool for interior designers and architects',
+        status: 'In development',
+        bullets: [
+          'Building the tool hands-on with Claude and Codex, including API integrations and server setup',
+          'Automates a manual project process: AI-tailored client questionnaire, action plan with purchase list and budget, and tracking to completion',
+          'Testing and refining it on a live client project',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'architecture',
+    roles: [
+      {
+        id: 'place-space',
+        organisation: 'Place & Space Architecture',
+        role: 'Product Manager',
+        period: '2025 – 2026',
+        context: 'Residential buildings and high-rise towers',
+        bullets: [
+          'Managed residential and high-rise projects, from client requirements through detailed design, permits and approvals',
+          'Turned client and regulatory requirements into detailed technical documentation and submissions for building permits and zoning plans (TABA)',
+          'Coordinated clients, consultants and municipal authorities, managing timelines and changes to keep projects on schedule',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'realEstate',
+    roles: [
+      {
+        id: 'abre',
+        organisation: 'Abre Real Estate Development',
+        role: 'Product Manager',
+        period: '2024 – 2025',
+        context: 'Personal assistant and right hand to the developer and CEO, Amikam Berger',
+        bullets: [
+          'Managed the company’s real estate projects, including land development and zoning (TABA) approval processes',
+          'Managed project consultants: coordinating scope, deliverables and timelines across the professional team',
+          'Collected, compared and negotiated price quotes from consultants and suppliers to support decisions',
+          'Took part in managing and developing the business, building the company from the ground up alongside the CEO',
+        ],
+      },
+    ],
+  },
+];
+
+/** Core skills and tools, as listed in the Product Manager CV. */
+export const pmSkills = {
+  core: [
+    'Product & project management',
+    'Requirements, specs & user flows',
+    'Stakeholder, consultant & vendor management',
+    'Quotes, budgets & scheduling',
+    'Change iterations, QA & release',
+    'AI-assisted tools, automation & prompt design',
+    'Business development',
+  ],
+  tools: ['Claude', 'Codex', 'API integrations', 'Server setup', 'Base44', 'SAP', 'Excel', 'Revit', 'AutoCAD'],
+};

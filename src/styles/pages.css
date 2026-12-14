@@ -2349,3 +2349,155 @@
 .project-steps span {
   color: var(--ink-soft);
 }
+
+/* ——— Home hero, Product Manager: two Flash Luz phones ——— */
+
+.home-hero__products {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-m);
+  width: 100%;
+  padding: clamp(1.5rem, 1rem + 2vw, 3rem) var(--space-m) var(--space-m);
+  background:
+    radial-gradient(90% 70% at 50% 15%, color-mix(in srgb, var(--camel) 26%, transparent), transparent 72%),
+    var(--linen);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+@media (min-width: 1000px) {
+  .home-hero__products {
+    grid-column: 7 / span 6;
+  }
+  .home-hero--pm .home-hero__text {
+    grid-column: 1 / span 6;
+  }
+}
+
+.hero-phones {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+}
+
+.hero-phones__item {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  transition: transform 0.8s var(--ease);
+}
+
+.hero-phones__item .device {
+  --device-w: clamp(150px, 15vw, 230px);
+}
+
+.hero-phones__item--back {
+  transform: translateY(-6%) rotate(-2deg);
+  opacity: 0.96;
+}
+
+[dir='rtl'] .hero-phones__item--back {
+  transform: translateY(-6%) rotate(2deg);
+}
+
+.hero-phones__item--front {
+  position: relative;
+  z-index: 1;
+}
+
+.home-hero__products:hover .hero-phones__item--front {
+  transform: translateY(-4px);
+}
+
+.hero-phones__label {
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.hero-phones__badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.7rem;
+  padding: 0.45rem 0.9rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.hero-phones__logo {
+  width: auto;
+  height: 1.5rem;
+}
+
+.hero-phones__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.hero-phones__live .status__dot {
+  background: #3f8a52;
+}
+
+@media (max-width: 999px) {
+  .home-hero__products {
+    order: 2;
+  }
+  .hero-phones__item .device {
+    --device-w: clamp(120px, 34vw, 200px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-phones__item {
+    transition: none;
+  }
+}
+
+/* ——— Home experience, Product Manager ——— */
+
+.office__role .status {
+  margin-inline-start: 0.4rem;
+  vertical-align: middle;
+}
+
+.office__context {
+  margin-top: 0.2rem;
+  font-size: var(--step--1);
+  color: var(--ink-mute);
+}
+
+@media (min-width: 700px) {
+  .experience__more--pm {
+    grid-template-columns: 1fr 1fr;
+  }
+  .experience__more--pm > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skill-tags li {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  background: var(--paper);
+}

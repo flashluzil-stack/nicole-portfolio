@@ -18,6 +18,8 @@ const build = (
   architectureOffices: profile.architectureOffices,
   realEstate: profile.realEstate,
   ventures: profile.ventures,
+  pmExperience: profile.pmExperience,
+  pmSkills: profile.pmSkills,
   disciplines: profile.disciplines,
   products: products.products,
   studio: products.studio,
